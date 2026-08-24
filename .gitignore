@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Testing / tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+
+# RepoDoctor generated output
+repo-doctor-report/
+repodoctor-runs/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Archives / local exports
+*.zip

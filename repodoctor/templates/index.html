@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RepoDoctor</title>
+  <link rel="stylesheet" href="/static/style.css">
+
+  <style>
+    #github-token-help {
+      margin: 6px 0 0;
+      color: #8f9db7;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    #github-token {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #334568;
+      border-radius: 10px;
+      background: #0b1221;
+      color: white;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    #github-token:focus,
+    #source:focus {
+      outline: none;
+      border-color: #6d7cff;
+      box-shadow: 0 0 0 3px rgba(109, 124, 255, 0.12);
+    }
+
+    .token-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .optional {
+      color: #74819a;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .security-note {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin-top: 10px;
+      color: #8492aa;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .security-note span:first-child {
+      flex-shrink: 0;
+    }
+
+    /* AI SUMMARY */
+
+    #ai-summary-section {
+      text-align: left !important;
+    }
+
+    #ai-summary {
+      display: block !important;
+      width: 100% !important;
+      text-align: left !important;
+      color: #dbe5ff !important;
+      font-size: 15px !important;
+      line-height: 1.55 !important;
+    }
+
+    #ai-summary .ai-title {
+      display: block !important;
+      margin: 0 0 16px 0 !important;
+      padding: 0 !important;
+      color: #ffffff !important;
+      font-size: 20px !important;
+      font-weight: 800 !important;
+      line-height: 1.3 !important;
+    }
+
+    #ai-summary .ai-section-heading {
+      display: block !important;
+      width: 100% !important;
+      margin: 20px 0 8px 0 !important;
+      padding: 0 0 6px 0 !important;
+      color: #ffffff !important;
+      font-size: 16px !important;
+      font-weight: 800 !important;
+      line-height: 1.3 !important;
+      border-bottom: 1px solid rgba(120, 150, 255, 0.22) !important;
+    }
+
+    #ai-summary .ai-paragraph {
+      display: block !important;
+      margin: 0 0 10px 0 !important;
+      padding: 0 !important;
+      color: #dbe5ff !important;
+      line-height: 1.55 !important;
+      text-align: left !important;
+    }
+
+    #ai-summary .ai-list {
+      display: block !important;
+      margin: 4px 0 12px 0 !important;
+      padding: 0 !important;
+    }
+
+    #ai-summary .ai-bullet {
+      display: block !important;
+      margin: 5px 0 !important;
+      padding: 0 0 0 20px !important;
+      color: #dbe5ff !important;
+      line-height: 1.55 !important;
+      text-align: left !important;
+      position: relative !important;
+    }
+
+    #ai-summary .ai-bullet::before {
+      content: "•" !important;
+      position: absolute !important;
+      left: 2px !important;
+      top: 0 !important;
+      color: #8fa8ff !important;
+      font-weight: 900 !important;
+    }
+
+    #ai-summary .ai-number {
+      display: block !important;
+      margin: 5px 0 !important;
+      padding: 0 0 0 24px !important;
+      color: #dbe5ff !important;
+      line-height: 1.55 !important;
+      text-align: left !important;
+      position: relative !important;
+    }
+
+    #ai-summary .ai-number-label {
+      position: absolute !important;
+      left: 0 !important;
+      top: 0 !important;
+      color: #8fa8ff !important;
+      font-weight: 800 !important;
+    }
+
+    #ai-summary strong {
+      color: #ffffff !important;
+      font-weight: 800 !important;
+    }
+
+    #ai-summary em {
+      color: #cbd8ff !important;
+    }
+
+    #ai-summary code {
+      display: inline !important;
+      padding: 2px 5px !important;
+      margin: 0 !important;
+      border-radius: 4px !important;
+      background: rgba(0, 0, 0, 0.28) !important;
+      color: #a9cbff !important;
+      font-family: Consolas, "Courier New", monospace !important;
+      font-size: 13px !important;
+    }
+  </style>
+</head>
+
+
+<body>
+
+<main>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="logo">
+      🩺
+    </div>
+
+    <div>
+      <h1>RepoDoctor</h1>
+      <p>Repository health &amp; code intelligence</p>
+    </div>
+
+  </header>
+
+
+  <!-- SCAN -->
+
+  <section class="panel">
+
+    <h2>Scan a repository</h2>
+
+    <form id="scan-form">
+
+      <label for="source">
+        Local folder path or GitHub URL
+      </label>
+
+      <input
+        id="source"
+        name="source"
+        type="text"
+        placeholder="C:\Projects\my-app or https://github.com/owner/repo"
+        required
+      >
+
+
+      <!-- GITHUB TOKEN -->
+
+      <label
+        for="github-token"
+        class="token-label"
+      >
+        <span>
+          GitHub token
+        </span>
+
+        <span class="optional">
+          Optional
+        </span>
+      </label>
+
+      <input
+        id="github-token"
+        name="github_token"
+        type="password"
+        autocomplete="off"
+        placeholder="Only required for private GitHub repositories"
+      >
+
+      <p id="github-token-help">
+        For a private repository, use a GitHub token with read access
+        to that repository. Leave this blank for local or public repositories.
+      </p>
+
+      <div class="security-note">
+        <span>🔒</span>
+        <span>
+          Your token is used only for this scan and is not displayed
+          in the scan results.
+        </span>
+      </div>
+
+
+      <!-- AI -->
+
+      <label class="check">
+
+        <input
+          id="ai"
+          type="checkbox"
+        >
+
+        Add optional AI summary
+
+      </label>
+
+
+      <button type="submit">
+        Run health scan
+      </button>
+
+    </form>
+
+    <p id="status"></p>
+
+  </section>
+
+
+  <!-- RESULTS -->
+
+  <section id="results" hidden>
+
+
+    <!-- HEALTH SCORE -->
+
+    <div class="hero">
+
+      <div>
+
+        <span class="eyebrow">
+          Repository health
+        </span>
+
+        <div
+          id="score"
+          class="score"
+        >
+          --
+        </div>
+
+        <div id="grade"></div>
+
+      </div>
+
+      <div
+        id="summary"
+        class="summary"
+      ></div>
+
+    </div>
+
+
+    <!-- AI SUMMARY -->
+
+    <section
+      id="ai-summary-section"
+      class="panel ai-panel"
+      hidden
+    >
+
+      <div class="ai-heading">
+
+        <span class="ai-icon">
+          🤖
+        </span>
+
+        <div>
+
+          <span class="eyebrow">
+            AI CODE REVIEW
+          </span>
+
+          <h2>
+            AI Summary
+          </h2>
+
+        </div>
+
+      </div>
+
+      <div id="ai-summary"></div>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <div
+      id="stats"
+      class="cards"
+    ></div>
+
+
+    <!-- CATEGORIES + FINDINGS -->
+
+    <div class="columns">
+
+      <section class="panel">
+
+        <h2>
+          Category scores
+        </h2>
+
+        <div id="categories"></div>
+
+      </section>
+
+
+      <section class="panel">
+
+        <h2>
+          Findings
+        </h2>
+
+        <div id="findings"></div>
+
+      </section>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<script>
+
+/* =========================================================
+   ELEMENTS
+   ========================================================= */
+
+const form =
+  document.getElementById("scan-form");
+
+const status =
+  document.getElementById("status");
+
+
+/* =========================================================
+   FORM SUBMISSION
+   ========================================================= */
+
+form.addEventListener(
+  "submit",
+  async (event) => {
+
+    event.preventDefault();
+
+    status.textContent =
+      "Scanning repository...";
+
+
+    const body =
+      new URLSearchParams();
+
+
+    /*
+     * Repository source
+     */
+
+    body.set(
+      "source",
+      document
+        .getElementById("source")
+        .value
+        .trim()
+    );
+
+
+    /*
+     * GitHub token
+     */
+
+    body.set(
+      "github_token",
+      document
+        .getElementById("github-token")
+        .value
+        .trim()
+    );
+
+
+    /*
+     * AI option
+     */
+
+    body.set(
+      "ai",
+      document
+        .getElementById("ai")
+        .checked
+        ? "true"
+        : "false"
+    );
+
+
+    try {
+
+      const response =
+        await fetch(
+          "/api/scan",
+          {
+            method: "POST",
+            body: body
+          }
+        );
+
+
+      const data =
+        await response.json();
+
+
+      if (!response.ok) {
+
+        throw new Error(
+          data.detail || "Scan failed"
+        );
+
+      }
+
+
+      /*
+       * Show results
+       */
+
+      document
+        .getElementById("results")
+        .hidden = false;
+
+
+      /*
+       * Health score
+       */
+
+      document
+        .getElementById("score")
+        .textContent =
+          `${data.score}/100`;
+
+
+      document
+        .getElementById("grade")
+        .textContent =
+          `Grade ${data.grade}`;
+
+
+      /*
+       * Normal summary
+       */
+
+      document
+        .getElementById("summary")
+        .textContent =
+          data.summary || "";
+
+
+      /*
+       * AI summary
+       */
+
+      const aiSection =
+        document.getElementById(
+          "ai-summary-section"
+        );
+
+      const aiSummary =
+        document.getElementById(
+          "ai-summary"
+        );
+
+
+      if (data.ai_summary) {
+
+        aiSection.hidden = false;
+
+        aiSummary.innerHTML =
+          markdownToHtml(
+            data.ai_summary
+          );
+
+      }
+
+      else {
+
+        aiSection.hidden = true;
+
+        aiSummary.innerHTML = "";
+
+      }
+
+
+      /*
+       * Statistics
+       */
+
+      const languages =
+        Array.isArray(data.languages)
+          ? data.languages
+          : [];
+
+
+      document
+        .getElementById("stats")
+        .innerHTML = [
+
+          [
+            "Project",
+            data.project_type || "Unknown"
+          ],
+
+          [
+            "Languages",
+            languages.join(", ") || "Unknown"
+          ],
+
+          [
+            "Files",
+            Number(
+              data.file_count || 0
+            ).toLocaleString()
+          ],
+
+          [
+            "Size",
+            Number(
+              data.total_bytes || 0
+            ).toLocaleString()
+            + " bytes"
+          ]
+
+        ]
+
+        .map(
+          ([label, value]) => `
+
+            <div class="stat">
+
+              <b>
+                ${escapeHtml(label)}
+              </b>
+
+              <span>
+                ${escapeHtml(value)}
+              </span>
+
+            </div>
+
+          `
+        )
+
+        .join("");
+
+
+      /*
+       * Category scores
+       */
+
+      document
+        .getElementById("categories")
+        .innerHTML =
+
+        Object.entries(
+          data.category_scores || {}
+        )
+
+        .map(
+          ([name, score]) => `
+
+            <div class="category">
+
+              <span>
+                ${escapeHtml(name)}
+              </span>
+
+              <b>
+                ${escapeHtml(score)}
+              </b>
+
+            </div>
+
+          `
+        )
+
+        .join("");
+
+
+      /*
+       * Findings
+       */
+
+      const findings =
+        Array.isArray(data.findings)
+          ? data.findings
+          : [];
+
+
+      document
+        .getElementById("findings")
+        .innerHTML =
+
+        findings.length
+
+          ? findings
+              .map(
+                finding => {
+
+                  const severity =
+                    String(
+                      finding.severity || "low"
+                    ).toLowerCase();
+
+
+                  const evidence =
+                    Array.isArray(
+                      finding.evidence
+                    )
+                      ? finding.evidence
+                      : [];
+
+
+                  return `
+
+                    <article
+                      class="finding ${escapeHtml(severity)}"
+                    >
+
+                      <span class="badge">
+                        ${escapeHtml(
+                          severity.toUpperCase()
+                        )}
+                      </span>
+
+                      <h3>
+                        ${escapeHtml(
+                          finding.title || ""
+                        )}
+                      </h3>
+
+                      <p>
+                        ${escapeHtml(
+                          finding.message || ""
+                        )}
+                      </p>
+
+                      <p>
+
+                        <strong>
+                          Fix:
+                        </strong>
+
+                        ${escapeHtml(
+                          finding.recommendation || ""
+                        )}
+
+                      </p>
+
+                      ${
+                        evidence.length
+                          ? `
+
+                            <ul>
+
+                              ${evidence
+                                .map(
+                                  item => `
+
+                                    <li>
+                                      <code>
+                                        ${escapeHtml(item)}
+                                      </code>
+                                    </li>
+
+                                  `
+                                )
+                                .join("")}
+
+                            </ul>
+
+                          `
+                          : ""
+                      }
+
+                    </article>
+
+                  `;
+
+                }
+              )
+              .join("")
+
+          : "<p>No findings detected.</p>";
+
+
+      /*
+       * Status
+       */
+
+      status.textContent =
+        data.ai_summary
+          ? "Scan complete — AI analysis generated."
+          : "Scan complete.";
+
+    }
+
+
+    catch (error) {
+
+      status.textContent =
+        "Error: " + error.message;
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   AI MARKDOWN FORMATTER
+   ========================================================= */
+
+function markdownToHtml(markdown) {
+
+  const lines =
+    String(markdown)
+      .replace(/\r/g, "")
+      .split("\n");
+
+
+  let html = "";
+
+  let inList = false;
+
+
+  function closeList() {
+
+    if (!inList) {
+      return;
+    }
+
+    html += "</div>";
+
+    inList = false;
+
+  }
+
+
+  function formatInline(text) {
+
+    let value =
+      escapeHtml(text);
+
+
+    value =
+      value.replace(
+        /`([^`]+)`/g,
+        "<code>$1</code>"
+      );
+
+
+    value =
+      value.replace(
+        /\*\*(.+?)\*\*/g,
+        "<strong>$1</strong>"
+      );
+
+
+    value =
+      value.replace(
+        /(?<!\*)\*([^*]+)\*(?!\*)/g,
+        "<em>$1</em>"
+      );
+
+
+    return value;
+
+  }
+
+
+  for (
+    const rawLine of lines
+  ) {
+
+    let line =
+      rawLine.trim();
+
+
+    if (!line) {
+      continue;
+    }
+
+
+    /*
+     * Major numbered section
+     */
+
+    const sectionMatch =
+      line.match(
+        /^(\d+)\.\s+(.+)$/
+      );
+
+
+    if (sectionMatch) {
+
+      let heading =
+        sectionMatch[2]
+          .trim();
+
+
+      heading =
+        heading.replace(
+          /^\*\*(.*?)\*\*$/,
+          "$1"
+        );
+
+
+      heading =
+        heading
+          .replace(/:$/, "")
+          .trim();
+
+
+      const isMajorSection =
+        /^(what is healthy|three highest-priority improvements|one practical next step|executive summary|summary)$/i
+          .test(heading);
+
+
+      if (isMajorSection) {
+
+        closeList();
+
+        html += `
+
+          <div class="ai-section-heading">
+            ${formatInline(heading)}
+          </div>
+
+        `;
+
+        continue;
+
+      }
+
+    }
+
+
+    /*
+     * Markdown headings
+     */
+
+    if (line.startsWith("### ")) {
+
+      closeList();
+
+      html += `
+
+        <div class="ai-section-heading">
+          ${formatInline(
+            line.substring(4)
+          )}
+        </div>
+
+      `;
+
+      continue;
+
+    }
+
+
+    if (line.startsWith("## ")) {
+
+      closeList();
+
+      html += `
+
+        <div class="ai-section-heading">
+          ${formatInline(
+            line.substring(3)
+          )}
+        </div>
+
+      `;
+
+      continue;
+
+    }
+
+
+    if (line.startsWith("# ")) {
+
+      closeList();
+
+      html += `
+
+        <div class="ai-title">
+          ${formatInline(
+            line.substring(2)
+          )}
+        </div>
+
+      `;
+
+      continue;
+
+    }
+
+
+    /*
+     * Bullet
+     */
+
+    const bullet =
+      line.match(
+        /^[-*•]\s+(.+)$/
+      );
+
+
+    if (bullet) {
+
+      if (!inList) {
+
+        html +=
+          `<div class="ai-list">`;
+
+        inList = true;
+
+      }
+
+
+      html += `
+
+        <div class="ai-bullet">
+          ${formatInline(
+            bullet[1]
+          )}
+        </div>
+
+      `;
+
+      continue;
+
+    }
+
+
+    /*
+     * Normal numbered item
+     */
+
+    if (
+      sectionMatch &&
+      !/^(what is healthy|three highest-priority improvements|one practical next step|executive summary|summary)$/i
+        .test(
+          sectionMatch[2]
+            .replace(/^\*\*(.*?)\*\*$/, "$1")
+            .replace(/:$/, "")
+            .trim()
+        )
+    ) {
+
+      if (!inList) {
+
+        html +=
+          `<div class="ai-list">`;
+
+        inList = true;
+
+      }
+
+
+      html += `
+
+        <div class="ai-number">
+
+          <span class="ai-number-label">
+            ${escapeHtml(
+              sectionMatch[1]
+            )}.
+          </span>
+
+          ${formatInline(
+            sectionMatch[2]
+          )}
+
+        </div>
+
+      `;
+
+      continue;
+
+    }
+
+
+    /*
+     * Normal paragraph
+     */
+
+    closeList();
+
+    html += `
+
+      <div class="ai-paragraph">
+        ${formatInline(line)}
+      </div>
+
+    `;
+
+  }
+
+
+  closeList();
+
+  return html;
+
+}
+
+
+/* =========================================================
+   HTML ESCAPING
+   ========================================================= */
+
+function escapeHtml(value) {
+
+  return String(value)
+    .replace(
+      /[&<>"']/g,
+
+      character => ({
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+
+      }[character])
+
+    );
+
+}
+
+</script>
+
+</body>
+</html>

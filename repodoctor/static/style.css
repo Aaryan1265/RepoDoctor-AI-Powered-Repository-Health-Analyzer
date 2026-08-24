@@ -1,0 +1,112 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #080d18;
+  color: #e7edf8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(circle at top right, #17264b, #080d18 55%); min-height: 100vh; }
+main { width: min(1180px, 92%); margin: 0 auto; padding: 42px 0 70px; }
+header { display:flex; gap:16px; align-items:center; margin-bottom:28px; }
+.logo { width:54px; height:54px; display:grid; place-items:center; border:1px solid #304263; border-radius:16px; background:#121b30; font-size:28px; }
+h1 { margin:0; font-size:34px; }
+header p { margin:4px 0 0; color:#9eacc5; }
+.panel { background:rgba(16,24,42,.9); border:1px solid #263552; border-radius:18px; padding:24px; margin-bottom:20px; box-shadow:0 14px 40px rgba(0,0,0,.18); }
+h2 { margin-top:0; }
+label { display:block; color:#b5c0d4; margin:12px 0 7px; }
+input[type=text], input:not([type]) { width:100%; padding:14px; border:1px solid #334568; border-radius:10px; background:#0b1221; color:white; font-size:15px; }
+#source { width:100%; padding:14px; border:1px solid #334568; border-radius:10px; background:#0b1221; color:white; font-size:15px; }
+.check { display:flex; gap:8px; align-items:center; }
+button { margin-top:14px; border:0; border-radius:10px; padding:13px 18px; background:#6d7cff; color:white; font-weight:700; cursor:pointer; }
+#status { color:#aab7cf; min-height:20px; }
+.hero { display:grid; grid-template-columns:280px 1fr; gap:24px; align-items:center; background:linear-gradient(135deg,#17264a,#10182c); border:1px solid #2c3c5e; border-radius:22px; padding:30px; margin-bottom:20px; }
+.eyebrow { color:#9eacc5; text-transform:uppercase; letter-spacing:.12em; font-size:12px; }
+.score { font-size:64px; font-weight:900; margin-top:5px; }
+.summary { color:#c3cde0; line-height:1.7; }
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px; }
+.stat { padding:18px; border:1px solid #263552; border-radius:14px; background:#10182b; }
+.stat b { display:block; color:#8e9bb4; font-size:12px; text-transform:uppercase; margin-bottom:7px; }
+.stat span { font-size:16px; font-weight:700; }
+.columns { display:grid; grid-template-columns:1fr 1.4fr; gap:20px; }
+.category { display:flex; justify-content:space-between; padding:13px 0; border-bottom:1px solid #25324a; }
+.finding { border:1px solid #2b3a56; border-left:5px solid #64748b; border-radius:12px; padding:15px; margin:10px 0; background:#0e1627; }
+.finding.critical { border-left-color:#ef4444; }
+.finding.high { border-left-color:#f97316; }
+.finding.medium { border-left-color:#eab308; }
+.finding.low { border-left-color:#22c55e; }
+.finding h3 { margin:7px 0; }
+.finding p { color:#b9c5da; line-height:1.5; }
+.badge { font-size:11px; font-weight:800; letter-spacing:.1em; color:#9facc3; }
+code { color:#a9cbff; }
+@media (max-width:800px) {
+  .hero,.columns { grid-template-columns:1fr; }
+  .cards { grid-template-columns:1fr 1fr; }
+}
+/* =========================================================
+   AI SUMMARY
+   ========================================================= */
+
+.ai-panel {
+  margin-top: 20px;
+  border: 1px solid rgba(120, 150, 255, 0.35);
+  background: linear-gradient(
+    135deg,
+    rgba(25, 35, 70, 0.95),
+    rgba(15, 25, 55, 0.95)
+  );
+}
+
+.ai-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.ai-icon {
+  font-size: 30px;
+}
+
+.ai-heading h2 {
+  margin: 3px 0 0;
+}
+
+.ai-summary {
+  line-height: 1.7;
+  white-space: pre-wrap;
+  color: #dbe5ff;
+  font-size: 15px;
+}
+
+.ai-summary h1,
+.ai-summary h2,
+.ai-summary h3 {
+  color: #ffffff;
+  margin: 18px 0 10px;
+}
+
+.ai-summary h1 {
+  font-size: 24px;
+}
+
+.ai-summary h2 {
+  font-size: 20px;
+}
+
+.ai-summary h3 {
+  font-size: 17px;
+}
+
+.ai-summary strong {
+  color: #ffffff;
+}
+
+.ai-summary ul {
+  margin: 8px 0 16px 22px;
+  padding: 0;
+}
+
+.ai-summary li {
+  margin: 7px 0;
+  color: #cbd6eb;
+}
